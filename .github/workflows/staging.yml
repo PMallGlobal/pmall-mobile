@@ -73,7 +73,7 @@ jobs:
         run: |
           set -eu
 
-          EXPECTED="/home/pmalacus/pmall-staging"
+          EXPECTED="/home/pmalacus/pmall-mobile-staging"
 
           if [ "$DEPLOY_PATH" != "$EXPECTED" ]; then
             echo "ERROR: Unexpected deployment destination"
@@ -87,9 +87,9 @@ jobs:
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$SSH_USER@$SSH_HOST" \
-            'test -d /home/pmalacus/pmall-staging &&
-             test -f /home/pmalacus/pmall-staging/.pmall-staging-marker &&
-             test "$(realpath /home/pmalacus/pmall-staging)" = "/home/pmalacus/pmall-staging" &&
+            'test -d /home/pmalacus/pmall-mobile-staging &&
+             test -f /home/pmalacus/pmall-mobile-staging/.pmall-staging-marker &&
+             test "$(realpath /home/pmalacus/pmall-mobile-staging)" = "/home/pmalacus/pmall-mobile-staging" &&
              echo "Staging destination verified"'
 
       - name: Deploy build to staging
@@ -101,7 +101,7 @@ jobs:
         run: |
           set -eu
 
-          test "$DEPLOY_PATH" = "/home/pmalacus/pmall-staging"
+          test "$DEPLOY_PATH" = "/home/pmalacus/pmall-mobile-staging"
 
           rsync -avz \
             --exclude='.pmall-staging-marker' \
@@ -126,7 +126,7 @@ jobs:
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$SSH_USER@$SSH_HOST" \
-            'test -f /home/pmalacus/pmall-staging/index.html &&
-             test -d /home/pmalacus/pmall-staging/static &&
-             test -f /home/pmalacus/pmall-staging/.pmall-staging-marker &&
+            'test -f /home/pmalacus/pmall-mobile-staging/index.html &&
+             test -d /home/pmalacus/pmall-mobile-staging/static &&
+             test -f /home/pmalacus/pmall-mobile-staging/.pmall-staging-marker &&
              echo "PMALL staging deployment verified"'
